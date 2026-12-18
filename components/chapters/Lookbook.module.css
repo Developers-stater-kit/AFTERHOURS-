@@ -1,0 +1,206 @@
+.section {
+  background-color: var(--charcoal);
+  color: var(--bone);
+  overflow: hidden;
+}
+
+.pinWrap {
+  width: 100%;
+}
+
+.pinContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding-top: calc(var(--nav-h) + var(--s-16));
+  padding-bottom: var(--s-24);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-24);
+  margin-bottom: var(--s-16);
+}
+
+.heading {
+  font-family: var(--serif);
+  font-size: clamp(38px, 6.2vw, 96px);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+.heading em {
+  font-style: italic;
+}
+
+.viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s-32);
+  padding-inline: var(--margin);
+  width: max-content;
+}
+
+.slide {
+  width: auto;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.slideTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.bigTime {
+  font-family: var(--sans);
+  font-size: clamp(24px, 2.6vw, 40px);
+  font-weight: 700;
+  font-variation-settings: 'wght' 700, 'wdth' 125;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--bone);
+}
+
+.slideNumber {
+  color: var(--smoke);
+}
+
+.photoBox {
+  position: relative;
+  height: clamp(260px, 46vh, 460px);
+  aspect-ratio: 4 / 5;
+  background-color: var(--ink);
+  overflow: hidden;
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-12);
+  color: var(--smoke);
+}
+
+.contactSheet {
+  width: clamp(320px, 54vw, 760px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid rgba(242, 239, 233, 0.2);
+  padding-left: var(--s-48);
+}
+
+.sheetGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-12);
+}
+
+.sheetThumb {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: var(--ink);
+}
+
+.sheetCaption {
+  margin-top: var(--s-4);
+  color: var(--smoke);
+  font-size: 10px;
+}
+
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-24);
+  margin-top: var(--s-32);
+  padding-top: var(--s-16);
+  border-top: 1px solid rgba(242, 239, 233, 0.16);
+}
+
+.progressWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s-16);
+  flex: 1;
+  max-width: 420px;
+}
+
+.counter {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.progressTrack {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background-color: rgba(242, 239, 233, 0.2);
+}
+
+.progressFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: var(--red);
+  transform-origin: left center;
+  transform: scaleX(0.125);
+}
+
+@media (hover: none), (max-width: 1023px) {
+  .pinContainer {
+    min-height: auto;
+  }
+  .viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .track {
+    gap: var(--s-16);
+    padding-inline: var(--margin);
+    padding-right: 40px;
+  }
+  .slide {
+    width: calc(100vw - var(--margin) - 48px);
+    max-width: 380px;
+    scroll-snap-align: start;
+  }
+  .photoBox {
+    height: auto;
+    width: 100%;
+  }
+  .contactSheet {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pinContainer {
+    min-height: auto;
+  }
+  .viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+}

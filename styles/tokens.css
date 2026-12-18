@@ -1,0 +1,86 @@
+:root {
+  /* Colour — core (60 / 30 / 10) */
+  --bone: #F2EFE9;       /* page, paper, product ground */
+  --charcoal: #242321;   /* all type, dark chapters */
+  --red: #D52B27;        /* signal only */
+
+  /* Colour — supporting (hierarchy only) */
+  --stone: #DCD6CC;      /* hairlines, image ground, disabled fill */
+  --highlight: #ECE7DE;  /* hovered list row, newest cart line */
+  --border: #B8B2A7;     /* input & chip borders — never text */
+  --ash: #6B6760;        /* metadata on bone (4.9:1) */
+  --graphite: #4A4743;   /* body copy on bone (8.1:1) */
+  --smoke: #A8A49C;      /* metadata on charcoal (6.3:1) */
+  --ink: #141311;        /* 03:00 chapter ground, photo black point */
+  --ember: #B3221F;      /* small red text, errors (5.8:1) */
+  --veil: rgba(36, 35, 33, 0.55); /* overlay behind drawer/sheets */
+
+  /* Type families */
+  --serif: var(--font-instrument-serif), 'Instrument Serif', serif;
+  --sans: var(--font-archivo), 'Archivo', sans-serif;
+
+  /* Type scale (desktop / mobile via clamp) */
+  --d1: clamp(120px, 18.3vw, 264px);   /* wordmark, lh .80, ls -0.035em */
+  --d2: clamp(58px, 12.2vw, 176px);    /* chapter headline, lh .85, ls -0.03em */
+  --d3: clamp(40px, 5vw, 72px);        /* section heading, lh .95 */
+  --d4: clamp(26px, 2.2vw, 32px);      /* small heading, lh 1.0 */
+  --pdp-title: clamp(36px, 4.7vw, 68px); /* lh .90 */
+  --body: 16px;          /* mobile 15px, lh 1.6 */
+  --nav: 13px;           /* weight 500 */
+  --button: 13px;        /* weight 700, wdth 112, caps, +0.06em */
+  --meta: 11px;          /* weight 600, wdth 75, caps, +0.14em */
+  --product-name: 15px;  /* weight 600; list rows 22px */
+  --price: 15px;         /* weight 600, tabular-nums; PDP 20px */
+  --time: 13px;          /* weight 700, wdth 125, tabular-nums; hero 40px */
+
+  /* Spacing scale */
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-48: 48px;
+  --s-64: 64px;
+  --s-96: 96px;
+  --s-128: 128px;
+  --chapter-pad: 128px;  /* tablet 96, mobile 64 */
+
+  /* Layout */
+  --max: 1600px;
+  --margin: clamp(40px, 5.5vw, 80px); /* tablet 32, mobile 20 */
+  --gutter: 24px;        /* tablet 20, mobile 12 */
+  --nav-h: 72px;         /* mobile 52 */
+  --touch: 44px;
+
+  /* Lines & corners */
+  --hairline: 1px solid var(--stone);
+  --rule: 1px solid var(--charcoal);
+  --radius: 0;
+
+  /* Motion */
+  --ease-reveal: cubic-bezier(0.2, 0.7, 0, 1);
+  --ease-shutter: cubic-bezier(0.7, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 450ms;
+  --dur-slow: 900ms;
+  --dur-reveal: 1400ms;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --margin: 32px;
+    --gutter: 20px;
+    --chapter-pad: 96px;
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --margin: 20px;
+    --gutter: 12px;
+    --chapter-pad: 64px;
+    --nav-h: 52px;
+    --body: 15px;
+  }
+}

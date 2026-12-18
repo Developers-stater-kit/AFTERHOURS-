@@ -1,0 +1,273 @@
+.section {
+  padding-bottom: var(--chapter-pad);
+  background-color: var(--bone);
+  color: var(--charcoal);
+}
+
+.frame {
+  border: 8px solid var(--charcoal);
+  padding: var(--s-32);
+  background-color: var(--bone);
+}
+
+@media (max-width: 599px) {
+  .frame {
+    border-width: 6px;
+    padding: var(--s-16);
+  }
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-24);
+  padding-bottom: var(--s-24);
+  border-bottom: var(--rule);
+}
+
+.heading {
+  font-family: var(--serif);
+  font-size: var(--d3);
+  line-height: 0.95;
+  font-weight: 400;
+}
+
+.heading em {
+  font-style: italic;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-16);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+}
+
+.tab {
+  min-height: 44px;
+  padding-inline: var(--s-12);
+  border: 1px solid transparent;
+  font-size: var(--meta);
+  font-weight: 600;
+  font-variation-settings: 'wght' 600, 'wdth' 75;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ash);
+}
+
+.tabActive {
+  border-color: var(--charcoal);
+  color: var(--charcoal);
+}
+
+.sortSelect {
+  height: 44px;
+  padding-inline: var(--s-12);
+  border: 1px solid var(--border);
+  background-color: var(--bone);
+  font-size: var(--meta);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-32);
+  margin-top: var(--s-32);
+  align-items: start;
+}
+
+@media (max-width: 1023px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.featureCard {
+  position: relative;
+}
+
+.featureSwap {
+  animation: cardSwap 280ms var(--ease-reveal) both;
+}
+
+@keyframes cardSwap {
+  from {
+    opacity: 0.72;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.indexList {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--hairline);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 64px 84px 44px;
+  align-items: center;
+  gap: var(--s-12);
+  min-height: 76px;
+  padding-block: var(--s-12);
+  padding-inline: var(--s-8);
+  border-bottom: var(--hairline);
+  transition: background-color var(--dur-fast) ease;
+}
+
+.row:hover,
+.row:focus-within,
+.rowActive {
+  background-color: var(--highlight);
+}
+
+.rowIndex {
+  color: var(--ash);
+}
+
+.rowNameCell {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.rowNameWrap {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.rowThumb {
+  width: 0;
+  height: 60px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--stone);
+  flex-shrink: 0;
+  transition: width 240ms var(--ease-reveal);
+}
+
+.row:hover .rowThumb,
+.row:focus-within .rowThumb,
+.rowActive .rowThumb {
+  width: 48px;
+}
+
+.rowThumbImg {
+  object-fit: cover;
+}
+
+.rowDot {
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.row:hover .rowDot,
+.row:focus-within .rowDot,
+.rowActive .rowDot {
+  opacity: 1;
+}
+
+.rowName {
+  display: block;
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowColours {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.colourSq {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--charcoal);
+}
+
+.rowPrice {
+  font-family: var(--sans);
+  font-size: var(--price);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.row:hover .rowAdd {
+  background-color: var(--red);
+  border-color: var(--red);
+  color: #FFFFFF;
+}
+
+.footerRow {
+  margin-top: var(--s-32);
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 599px) {
+  .featureCard {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 60px minmax(0, 1fr) 44px;
+    gap: var(--s-12);
+    padding-inline: 0;
+  }
+  .rowIndex,
+  .rowColours,
+  .rowPrice {
+    display: none;
+  }
+  .rowThumb {
+    width: 60px;
+    height: 72px;
+  }
+  .row:hover .rowThumb {
+    width: 60px;
+  }
+  .rowName {
+    font-size: 16px;
+    white-space: normal;
+  }
+  .mobilePrice {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--graphite);
+    margin-top: 4px;
+  }
+  .footerRow {
+    justify-content: stretch;
+  }
+}
+
+@media (min-width: 600px) {
+  .mobilePrice {
+    display: none;
+  }
+}

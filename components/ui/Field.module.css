@@ -1,0 +1,47 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  width: 100%;
+}
+
+.label {
+  font-family: var(--sans);
+  font-size: var(--meta);
+  font-weight: 600;
+  font-variation-settings: 'wght' 600, 'wdth' 75;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ash);
+}
+
+.input {
+  height: 56px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--charcoal);
+  padding: 0;
+  font-size: var(--body);
+  color: var(--charcoal);
+}
+
+.input::placeholder {
+  color: var(--ash);
+}
+
+.inputError {
+  border-bottom-color: var(--ember);
+}
+
+.errorMsg {
+  font-size: 13px;
+  color: var(--ember);
+  font-weight: 500;
+}
+
+.successMsg {
+  font-size: 13px;
+  color: var(--charcoal);
+  font-weight: 600;
+}

@@ -1,0 +1,128 @@
+.section {
+  position: relative;
+  background-color: var(--charcoal);
+  color: var(--bone);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding-block: var(--chapter-pad);
+  overflow: hidden;
+}
+
+.mediaStage {
+  position: absolute;
+  inset: 0;
+  background-color: var(--charcoal);
+  overflow: hidden;
+}
+
+.slitLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background-color: var(--red);
+  z-index: 1;
+}
+
+.photoClip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  clip-path: inset(0% 0 0% 0);
+}
+
+.photoScale {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 19, 17, 0.42);
+  z-index: 3;
+}
+
+.content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-16);
+  margin-bottom: var(--s-24);
+  color: var(--bone);
+}
+
+.headingMask {
+  overflow: hidden;
+}
+
+.heading {
+  font-family: var(--serif);
+  font-size: var(--d2);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  color: var(--bone);
+}
+
+.heading em {
+  font-style: italic;
+  color: var(--red);
+}
+
+.actions {
+  margin-top: var(--s-32);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-16);
+}
+
+.filmModal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: var(--veil);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--margin);
+}
+
+.filmCard {
+  width: min(560px, 100%);
+  background-color: var(--charcoal);
+  color: var(--bone);
+  border: 1px solid var(--bone);
+  padding: var(--s-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-24);
+}
+
+.filmSlate {
+  aspect-ratio: 16 / 9;
+  background-color: var(--ink);
+  border: 1px solid rgba(242, 239, 233, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-12);
+  padding: var(--s-24);
+  text-align: center;
+}

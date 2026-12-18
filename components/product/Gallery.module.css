@@ -1,0 +1,101 @@
+.thumbCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+}
+
+.thumbBtn {
+  position: relative;
+  width: 84px;
+  aspect-ratio: 4 / 5;
+  background-color: var(--stone);
+  border: 1px solid transparent;
+}
+
+.thumbBtnActive {
+  border-color: var(--charcoal);
+}
+
+.mainImgWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: var(--stone);
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.zoomBtn {
+  position: absolute;
+  right: var(--s-12);
+  bottom: var(--s-12);
+  min-height: 44px;
+  padding-inline: var(--s-12);
+  background-color: var(--bone);
+  color: var(--charcoal);
+  border: 1px solid var(--charcoal);
+}
+
+.zoomModal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: var(--veil);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--margin);
+}
+
+.zoomFrame {
+  position: relative;
+  width: min(760px, 100%);
+  aspect-ratio: 4 / 5;
+  max-height: 88vh;
+  background-color: var(--bone);
+  border: var(--rule);
+}
+
+.mobileGallery {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .thumbCol,
+  .mainImgWrap {
+    display: none;
+  }
+  .mobileGallery {
+    display: block;
+  }
+  .mobileTrack {
+    display: flex;
+    gap: var(--s-12);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-right: 20px;
+  }
+  .mobileSlide {
+    position: relative;
+    flex: 0 0 calc(100% - 20px);
+    aspect-ratio: 4 / 5;
+    background-color: var(--stone);
+    scroll-snap-align: start;
+  }
+  .mobileLines {
+    display: flex;
+    gap: 6px;
+    margin-top: var(--s-8);
+  }
+  .mobileLine {
+    flex: 1;
+    height: 2px;
+    background-color: var(--stone);
+  }
+  .mobileLineActive {
+    background-color: var(--charcoal);
+  }
+}

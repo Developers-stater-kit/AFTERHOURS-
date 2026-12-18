@@ -1,0 +1,40 @@
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  overflow: hidden;
+  height: 20px;
+}
+
+.digits {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: var(--time);
+  font-weight: 700;
+  font-variation-settings: 'wght' 700, 'wdth' 125;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.roll {
+  animation: clockRoll 300ms var(--ease-reveal) both;
+}
+
+@keyframes clockRoll {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll {
+    animation: none;
+  }
+}

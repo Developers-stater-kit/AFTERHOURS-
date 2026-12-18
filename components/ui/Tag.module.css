@@ -1,0 +1,22 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid var(--charcoal);
+  background-color: var(--bone);
+  color: var(--charcoal);
+  font-family: var(--sans);
+  font-size: var(--meta);
+  font-weight: 600;
+  font-variation-settings: 'wght' 600, 'wdth' 75;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.onDark {
+  border-color: var(--bone);
+  background-color: transparent;
+  color: var(--bone);
+}

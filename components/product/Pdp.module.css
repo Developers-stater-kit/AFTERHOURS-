@@ -1,0 +1,308 @@
+.page {
+  padding-top: calc(var(--nav-h) + var(--s-24));
+  padding-bottom: var(--chapter-pad);
+  background-color: var(--bone);
+  color: var(--charcoal);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  color: var(--ash);
+  margin-bottom: var(--s-24);
+}
+
+.pdpGrid {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 600px) minmax(0, 1fr);
+  gap: var(--s-32);
+  align-items: start;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.purchaseCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-24);
+}
+
+.lookTime {
+  color: var(--ash);
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: var(--pdp-title);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-12);
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.taxNote {
+  color: var(--ash);
+}
+
+.colourSwatches {
+  display: flex;
+  gap: var(--s-12);
+  margin-top: var(--s-8);
+}
+
+.colourSq {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--charcoal);
+}
+
+.colourSqActive {
+  box-shadow: 0 0 0 2px var(--bone), 0 0 0 3px var(--charcoal);
+}
+
+.sizeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--s-8);
+}
+
+.sizeChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+}
+
+.sizeChip {
+  min-width: 52px;
+  height: 52px;
+  padding-inline: var(--s-12);
+  border: 1px solid var(--charcoal);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sizeChip:hover {
+  background-color: var(--highlight);
+}
+
+.sizeChipSelected {
+  background-color: var(--charcoal);
+  color: var(--bone);
+}
+
+.sizeChipUnavail {
+  border: 1px dashed var(--border);
+  color: var(--ash);
+  text-decoration: line-through;
+}
+
+.notifyBox {
+  margin-top: var(--s-12);
+  padding: var(--s-16);
+  border: var(--hairline);
+  background-color: var(--highlight);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+}
+
+.actionRow {
+  display: flex;
+  gap: var(--s-12);
+  align-items: stretch;
+}
+
+.qtyBox {
+  width: 132px;
+  height: 52px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  border: 1px solid var(--charcoal);
+  flex-shrink: 0;
+}
+
+.qtyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.qtyVal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.accordions {
+  border-top: var(--hairline);
+}
+
+.accItem {
+  border-bottom: var(--hairline);
+}
+
+.accTrigger {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.accBody {
+  padding-bottom: var(--s-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  color: var(--graphite);
+  font-size: 14px;
+}
+
+.detailField {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: var(--s-12);
+}
+
+/* Below PDP */
+.belowGrid {
+  margin-top: var(--s-96);
+  padding-top: var(--s-48);
+  border-top: var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-48);
+}
+
+.subHeading {
+  font-family: var(--serif);
+  font-size: var(--d3);
+  line-height: 0.95;
+  margin-bottom: var(--s-24);
+}
+
+.subHeading em {
+  font-style: italic;
+}
+
+.wornWithGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+.sameNightGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-12);
+}
+
+.nightImgWrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: var(--stone);
+}
+
+/* Sticky bar & mobile size sheet */
+.stickyBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 65;
+  background-color: var(--bone);
+  border-top: var(--rule);
+  padding: var(--s-12) var(--margin);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+}
+
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--veil);
+  display: flex;
+  align-items: flex-end;
+}
+
+.sheet {
+  width: 100%;
+  background-color: var(--bone);
+  color: var(--charcoal);
+  border-top: var(--rule);
+  padding: var(--s-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.sheetRow {
+  width: 100%;
+  height: 52px;
+  padding-inline: var(--s-16);
+  border: 1px solid var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheetRowSelected {
+  background-color: var(--charcoal);
+  color: var(--bone);
+}
+
+.sheetRowUnavail {
+  border: 1px dashed var(--border);
+  color: var(--ash);
+}
+
+@media (max-width: 1023px) {
+  .pdpGrid {
+    grid-template-columns: 1fr;
+  }
+  .belowGrid {
+    grid-template-columns: 1fr;
+  }
+  .wornWithGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stickyBar {
+    display: flex;
+  }
+}
+
+@media (max-width: 599px) {
+  .colourSq {
+    width: 44px;
+    height: 44px;
+  }
+  .actionRow {
+    flex-direction: column;
+  }
+  .qtyBox {
+    width: 100%;
+  }
+}

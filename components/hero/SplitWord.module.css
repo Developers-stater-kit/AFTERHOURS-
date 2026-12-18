@@ -1,0 +1,42 @@
+.wrapper {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+
+.charcoalLayer {
+  position: relative;
+  z-index: 1;
+  color: var(--charcoal);
+  pointer-events: none;
+}
+
+.boneMask {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--bone);
+}
+
+.boneInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.word {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: var(--d1);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.italic {
+  font-style: italic;
+}

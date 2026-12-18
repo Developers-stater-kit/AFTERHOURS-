@@ -1,0 +1,289 @@
+.section {
+  padding-top: calc(var(--nav-h) + var(--s-48));
+  padding-bottom: var(--chapter-pad);
+  background-color: var(--bone);
+  color: var(--charcoal);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.photoCol {
+  grid-column: 5 / 11;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 4 / 5;
+  height: min(70vh, 785px);
+  width: auto;
+  max-width: 100%;
+  justify-self: center;
+  background-color: var(--stone);
+  overflow: hidden;
+  clip-path: inset(0% 0 0 0);
+}
+
+.heroImg {
+  object-fit: cover;
+}
+
+.wordmarkOverlay {
+  grid-column: 1 / 13;
+  grid-row: 1;
+  position: relative;
+  height: 100%;
+  pointer-events: none;
+}
+
+.afterLine {
+  position: absolute;
+  top: 4%;
+  left: 0;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.afterText {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: var(--d1);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+
+.hoursSplitDesktop {
+  position: absolute;
+  inset: 0;
+}
+
+.hoursSplitPos {
+  position: relative;
+  top: 28%;
+  left: 14%;
+}
+
+.afterSplitMobile {
+  display: none;
+}
+
+.hoursMobile {
+  display: none;
+}
+
+.metaCol {
+  grid-column: 11 / 13;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-24);
+  height: 100%;
+}
+
+.timeLarge {
+  font-family: var(--sans);
+  font-size: 40px;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700, 'wdth' 125;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--charcoal);
+}
+
+.metaGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.chapterSub {
+  color: var(--graphite);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lookRef {
+  color: var(--ash);
+}
+
+.shopCtaDesktop {
+  margin-top: var(--s-16);
+}
+
+.bottomRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-24);
+  margin-top: var(--s-32);
+  padding-top: var(--s-24);
+  border-top: var(--hairline);
+}
+
+.bottomLeft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  max-width: 620px;
+}
+
+.subtitle {
+  font-family: var(--serif);
+  font-size: var(--d4);
+  line-height: 1.05;
+  color: var(--charcoal);
+}
+
+.subtitle em {
+  font-style: italic;
+}
+
+.scrollCue {
+  color: var(--ash);
+  white-space: nowrap;
+}
+
+.ctaMobile {
+  display: none;
+}
+
+.statement {
+  margin-top: var(--s-128);
+  padding-top: var(--s-64);
+  border-top: var(--hairline);
+}
+
+.statementText {
+  font-family: var(--serif);
+  font-size: clamp(42px, 6.4vw, 92px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--charcoal);
+}
+
+.statementText em {
+  font-style: italic;
+}
+
+.redWord {
+  color: var(--red);
+  font-style: italic;
+}
+
+.inlineImgWrap {
+  display: inline-block;
+  position: relative;
+  width: clamp(88px, 11vw, 158px);
+  height: clamp(54px, 6.8vw, 96px);
+  vertical-align: middle;
+  margin-inline: 0.14em;
+  background-color: var(--stone);
+  overflow: hidden;
+}
+
+.inlineImg {
+  object-fit: cover;
+}
+
+.brandLine {
+  margin-top: var(--s-24);
+  color: var(--ash);
+}
+
+@media (max-width: 1023px) {
+  .photoCol {
+    grid-column: 3 / 8;
+  }
+  .metaCol {
+    grid-column: 1 / 9;
+    grid-row: 2;
+    flex-direction: row;
+    align-items: flex-end;
+    margin-top: var(--s-16);
+  }
+  .hoursSplitPos {
+    top: 32%;
+    left: 4%;
+  }
+}
+
+@media (max-width: 599px) {
+  .section {
+    padding-top: calc(var(--nav-h) + var(--s-16));
+  }
+  .stage {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .photoCol {
+    grid-column: 1 / 5;
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+  }
+  .wordmarkOverlay {
+    grid-column: 1 / 5;
+    grid-row: 1 / 3;
+  }
+  .afterLine,
+  .hoursSplitDesktop {
+    display: none;
+  }
+  .afterSplitMobile {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .afterMobilePos {
+    position: relative;
+    top: calc(100% - 0.42em);
+    left: 0;
+  }
+  .afterMobileWord {
+    font-size: clamp(84px, 24vw, 128px) !important;
+  }
+  .hoursMobile {
+    display: block;
+    grid-column: 1 / 5;
+    grid-row: 2;
+    padding-top: 36px;
+    overflow: hidden;
+  }
+  .hoursMobileText {
+    display: inline-block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(84px, 24vw, 128px);
+    line-height: 0.85;
+    letter-spacing: -0.035em;
+  }
+  .metaCol {
+    grid-column: 1 / 5;
+    grid-row: 3;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .shopCtaDesktop {
+    display: none;
+  }
+  .ctaMobile {
+    display: block;
+    margin-top: var(--s-24);
+  }
+  .bottomRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .statement {
+    margin-top: var(--s-64);
+    padding-top: var(--s-32);
+  }
+}

@@ -1,0 +1,183 @@
+.panel {
+  border-top: var(--hairline);
+  border-bottom: var(--rule);
+  padding-block: var(--s-24);
+  background-color: var(--bone);
+}
+
+.panelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-32);
+}
+
+.groupLabel {
+  color: var(--ash);
+  margin-bottom: var(--s-12);
+}
+
+.colourList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-12);
+}
+
+.colourBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  min-height: 44px;
+  padding-inline: var(--s-8);
+  border: 1px solid var(--border);
+}
+
+.colourBtnSelected {
+  border-color: var(--charcoal);
+  background-color: var(--highlight);
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--charcoal);
+}
+
+.sizeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+}
+
+.sizeChip {
+  min-width: 52px;
+  height: 48px;
+  padding-inline: var(--s-12);
+  border: 1px solid var(--charcoal);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sizeChip:hover {
+  background-color: var(--highlight);
+}
+
+.sizeChipActive {
+  background-color: var(--charcoal);
+  color: var(--bone);
+}
+
+.radioList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.radioLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-12);
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.radioBox {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radioBoxActive {
+  background-color: var(--charcoal);
+  color: var(--bone);
+}
+
+.panelActions {
+  margin-top: var(--s-24);
+  padding-top: var(--s-16);
+  border-top: var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-16);
+}
+
+/* Applied Chips */
+.chipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-8);
+  padding-block: var(--s-12);
+}
+
+.appliedChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  min-height: 36px;
+  padding-inline: var(--s-12);
+  background-color: var(--charcoal);
+  color: var(--bone);
+}
+
+.clearLink {
+  min-height: 36px;
+  padding-inline: var(--s-8);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Mobile sheet */
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--veil);
+  display: flex;
+  align-items: flex-end;
+}
+
+.sheet {
+  width: 100%;
+  max-height: 85vh;
+  background-color: var(--bone);
+  color: var(--charcoal);
+  border-top: var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-16) var(--s-24);
+  border-bottom: var(--hairline);
+}
+
+.sheetBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-24);
+}
+
+.sheetFoot {
+  padding: var(--s-16) var(--s-24);
+  border-top: var(--rule);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--s-12);
+}
+
+@media (max-width: 1023px) {
+  .panelGrid {
+    grid-template-columns: 1fr;
+    gap: var(--s-24);
+  }
+}

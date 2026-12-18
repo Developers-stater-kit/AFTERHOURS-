@@ -1,0 +1,200 @@
+{
+  "brand": {
+    "name": "AFTERHOURS®",
+    "wordmarkLeft": "After",
+    "wordmarkRight": "hours",
+    "collection": "[COLLECTION]",
+    "season": "[SEASON]",
+    "dropName": "[DROP NAME]",
+    "brandLine": "[BRAND LINE]",
+    "brandStory": "[BRAND STORY]",
+    "principles": [
+      { "index": "01", "text": "[BRAND PRINCIPLE 01]" },
+      { "index": "02", "text": "[BRAND PRINCIPLE 02]" },
+      { "index": "03", "text": "[BRAND PRINCIPLE 03]" }
+    ],
+    "city": "[CITY]",
+    "contactEmail": "[CONTACT EMAIL]",
+    "socialLinks": "[SOCIAL LINKS]",
+    "year": "[YEAR]",
+    "demoNotice": "Demo checkout — no payment is taken",
+    "founderFrameLabel": "[FOUNDER PORTRAIT — REPLACE IN FRAME]"
+  },
+  "placeholders": {
+    "price": "[PRICE]",
+    "subtotal": "[SUBTOTAL]",
+    "taxDuties": "[TAX / DUTIES NOTE]",
+    "calculatedAtCheckout": "[CALCULATED AT CHECKOUT]",
+    "stockStatus": "[STOCK STATUS]",
+    "availability": "[AVAILABILITY]",
+    "productDescription": "[PRODUCT DESCRIPTION]",
+    "material": "[MATERIAL]",
+    "fit": "[FIT NOTE]",
+    "care": "[CARE]",
+    "origin": "[ORIGIN]",
+    "collectionIntro": "[COLLECTION INTRO]",
+    "newTag": "[NEW / TAG]",
+    "confirm": "[CONFIRM]"
+  },
+  "nav": {
+    "links": [
+      { "label": "New in", "href": "/shop/new-in" },
+      { "label": "Shop", "href": "/shop/all" },
+      { "label": "Lookbook", "href": "/#lookbook" },
+      { "label": "Search", "href": "/search", "action": "search" }
+    ],
+    "menuButton": "MENU",
+    "closeButton": "CLOSE",
+    "bagLabel": "Bag"
+  },
+  "menu": {
+    "items": [
+      { "index": "01", "label": "New in", "category": "new-in", "href": "/shop/new-in", "preview": "/plates/temp-look-01.jpg" },
+      { "index": "02", "label": "Clothing", "category": "clothing", "href": "/shop/clothing", "preview": "/plates/temp-look-02.jpg" },
+      { "index": "03", "label": "Outerwear", "category": "outerwear", "href": "/shop/outerwear", "preview": "/plates/temp-look-03.jpg" },
+      { "index": "04", "label": "Footwear", "category": "footwear", "href": "/shop/footwear", "preview": "/plates/temp-look-04.jpg" },
+      { "index": "05", "label": "Accessories", "category": "accessories", "href": "/shop/accessories", "preview": "/plates/temp-look-06.jpg" },
+      { "index": "06", "label": "Lookbook", "category": "lookbook", "href": "/#lookbook", "preview": "/plates/temp-look-05.jpg" },
+      { "index": "07", "label": "Our story", "category": "story", "href": "/#dawn", "preview": "/plates/temp-dawn-0600.jpg" }
+    ],
+    "footerLinks": [
+      { "label": "Account", "href": "/checkout" },
+      { "label": "Help & returns", "href": "/#footer" },
+      { "label": "The Late List", "href": "/#dawn" }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "dusk",
+      "time": "22:00",
+      "title": "Dusk",
+      "navLabel": "22:00 — DUSK",
+      "theme": "bone",
+      "eyebrow": "Chapter 01 — Dusk",
+      "lookRef": "Look 01 · 22:30",
+      "cta": "SHOP [SEASON] →",
+      "subtitlePrefix": "Clothes for the hours between —",
+      "subtitleTurn": "the walk home, the last train.",
+      "scrollCue": "Scroll — the night begins",
+      "statementLead": "We make clothes",
+      "statementMid": "for",
+      "statementRed": "the hours",
+      "statementAfter": "nobody photographs — and wear them",
+      "statementTurn": "long after.",
+      "heroImage": "/plates/temp-hero-dusk.jpg",
+      "statementImage": "/plates/temp-statement-inline.jpg"
+    },
+    {
+      "id": "shop-window",
+      "time": "23:45",
+      "title": "Shop window",
+      "navLabel": "23:45 — SHOP WINDOW",
+      "theme": "bone",
+      "headingLead": "New",
+      "headingTurn": "in",
+      "cta": "View all new in"
+    },
+    {
+      "id": "lookbook",
+      "time": "01:15",
+      "title": "Deep night",
+      "navLabel": "01:15 — DEEP NIGHT",
+      "theme": "charcoal",
+      "headingLead": "The city",
+      "headingTurn": "is the studio.",
+      "ctaPrefix": "SHOP LOOK"
+    },
+    {
+      "id": "still-hour",
+      "time": "03:00",
+      "title": "The still hour",
+      "navLabel": "03:00 — THE STILL HOUR",
+      "theme": "ink",
+      "image": "/plates/temp-still-hour.jpg",
+      "line": "Nothing open. Everything worn.",
+      "categories": [
+        { "label": "CLOTHING", "href": "/shop/clothing" },
+        { "label": "OUTERWEAR", "href": "/shop/outerwear" },
+        { "label": "FOOTWEAR", "href": "/shop/footwear" },
+        { "label": "ACCESSORIES", "href": "/shop/accessories" },
+        { "label": "LATEST RELEASES", "href": "/shop/new-in", "hasDot": true }
+      ]
+    },
+    {
+      "id": "sodium",
+      "time": "04:40",
+      "title": "Sodium",
+      "navLabel": "04:40 — SODIUM",
+      "theme": "charcoal",
+      "image": "/plates/temp-sodium-0440.jpg",
+      "headingLead": "Until the lights",
+      "headingTurn": "come on.",
+      "cta": "WATCH THE FILM →",
+      "caption": "Campaign — photographed in [CITY]"
+    },
+    {
+      "id": "dawn",
+      "time": "06:00",
+      "title": "Dawn",
+      "navLabel": "06:00 — DAWN",
+      "theme": "bone",
+      "image": "/plates/temp-dawn-0600.jpg",
+      "headingLead": "An independent label,",
+      "headingTurn": "on purpose.",
+      "newsletterTitle": "The Late List",
+      "newsletterSub": "Dispatches after 22:00. Releases before morning.",
+      "newsletterPlaceholder": "you@domain.com",
+      "newsletterCta": "Join",
+      "newsletterError": "Enter a valid email address.",
+      "newsletterSuccess": "✓ On The Late List."
+    }
+  ],
+  "footer": {
+    "columns": [
+      {
+        "title": "Shop",
+        "links": [
+          { "label": "New in", "href": "/shop/new-in" },
+          { "label": "Clothing", "href": "/shop/clothing" },
+          { "label": "Outerwear", "href": "/shop/outerwear" },
+          { "label": "Footwear", "href": "/shop/footwear" },
+          { "label": "Accessories", "href": "/shop/accessories" }
+        ]
+      },
+      {
+        "title": "Help",
+        "links": [
+          { "label": "[CONTACT EMAIL]", "href": "/checkout" },
+          { "label": "Shipping & returns", "href": "/shop/all" },
+          { "label": "Size guide", "href": "/product/late-shift-overshirt" },
+          { "label": "Demo checkout", "href": "/checkout" }
+        ]
+      },
+      {
+        "title": "Label",
+        "links": [
+          { "label": "Our story", "href": "/#dawn" },
+          { "label": "Lookbook", "href": "/#lookbook" },
+          { "label": "[SOCIAL LINKS]", "href": "/#footer" },
+          { "label": "[CITY]", "href": "/#sodium" }
+        ]
+      }
+    ],
+    "legal": [
+      "© [YEAR] AFTERHOURS®",
+      "Privacy",
+      "Terms",
+      "Cookies",
+      "06:00 — Lights off",
+      "Demo checkout — no payment is taken"
+    ]
+  },
+  "categoryMeta": {
+    "all": { "lead": "All", "turn": "pieces", "intro": "[COLLECTION INTRO]" },
+    "new-in": { "lead": "New", "turn": "in", "intro": "[COLLECTION INTRO]" },
+    "clothing": { "lead": "Cloth", "turn": "ing", "intro": "[COLLECTION INTRO]" },
+    "outerwear": { "lead": "Outer", "turn": "wear", "intro": "[COLLECTION INTRO]" },
+    "footwear": { "lead": "Foot", "turn": "wear", "intro": "[COLLECTION INTRO]" },
+    "accessories": { "lead": "Access", "turn": "ories", "intro": "[COLLECTION INTRO]" }
+  }
+}

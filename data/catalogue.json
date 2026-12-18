@@ -1,0 +1,333 @@
+{
+  "products": [
+    {
+      "slug": "late-shift-overshirt",
+      "name": "Late Shift Overshirt",
+      "isSample": true,
+      "category": "outerwear",
+      "subCategory": "Overshirts",
+      "isNew": true,
+      "price": null,
+      "description": null,
+      "material": null,
+      "fit": null,
+      "care": null,
+      "origin": null,
+      "lookId": "look-01",
+      "tag": "[NEW / TAG]",
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colours": [
+        {
+          "name": "Charcoal",
+          "hex": "#242321",
+          "images": [
+            "/plates/temp-prod-overshirt.jpg",
+            "/plates/temp-look-01.jpg",
+            "/plates/temp-statement-inline.jpg",
+            "/plates/temp-look-07.jpg"
+          ]
+        },
+        {
+          "name": "Ink",
+          "hex": "#141311",
+          "images": [
+            "/plates/temp-prod-overshirt.jpg",
+            "/plates/temp-look-07.jpg",
+            "/plates/temp-look-01.jpg"
+          ]
+        }
+      ],
+      "variants": [
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "XS", "available": true },
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "S", "available": true },
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "M", "available": true },
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "L", "available": false },
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "XL", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "XS", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "S", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "M", "available": null },
+        { "colour": "Ink", "colourHex": "#141311", "size": "L", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "XL", "available": true }
+      ]
+    },
+    {
+      "slug": "night-bus-hoodie",
+      "name": "Night Bus Hoodie",
+      "isSample": true,
+      "category": "clothing",
+      "subCategory": "Fleece",
+      "isNew": true,
+      "price": null,
+      "description": null,
+      "material": null,
+      "fit": null,
+      "care": null,
+      "origin": null,
+      "lookId": "look-02",
+      "tag": "[NEW / TAG]",
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colours": [
+        {
+          "name": "Charcoal",
+          "hex": "#242321",
+          "images": [
+            "/plates/temp-prod-hoodie.jpg",
+            "/plates/temp-look-02.jpg",
+            "/plates/temp-dawn-0600.jpg"
+          ]
+        },
+        {
+          "name": "Bone",
+          "hex": "#F2EFE9",
+          "images": [
+            "/plates/temp-prod-hoodie.jpg",
+            "/plates/temp-dawn-0600.jpg",
+            "/plates/temp-look-06.jpg"
+          ]
+        }
+      ],
+      "variants": [
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "XS", "available": true },
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "S", "available": true },
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "M", "available": true },
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "L", "available": true },
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "XL", "available": false },
+        { "colour": "Bone", "colourHex": "#F2EFE9", "size": "XS", "available": true },
+        { "colour": "Bone", "colourHex": "#F2EFE9", "size": "S", "available": true },
+        { "colour": "Bone", "colourHex": "#F2EFE9", "size": "M", "available": true },
+        { "colour": "Bone", "colourHex": "#F2EFE9", "size": "L", "available": true },
+        { "colour": "Bone", "colourHex": "#F2EFE9", "size": "XL", "available": true }
+      ]
+    },
+    {
+      "slug": "platform-cargo-trouser",
+      "name": "Platform Cargo Trouser",
+      "isSample": true,
+      "category": "clothing",
+      "subCategory": "Trousers",
+      "isNew": true,
+      "price": null,
+      "description": null,
+      "material": null,
+      "fit": null,
+      "care": null,
+      "origin": null,
+      "lookId": "look-05",
+      "tag": "[NEW / TAG]",
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colours": [
+        {
+          "name": "Slate",
+          "hex": "#4A4743",
+          "images": [
+            "/plates/temp-prod-cargo.jpg",
+            "/plates/temp-look-05.jpg",
+            "/plates/temp-look-04.jpg"
+          ]
+        },
+        {
+          "name": "Ink",
+          "hex": "#141311",
+          "images": [
+            "/plates/temp-prod-cargo.jpg",
+            "/plates/temp-look-04.jpg",
+            "/plates/temp-look-05.jpg"
+          ]
+        }
+      ],
+      "variants": [
+        { "colour": "Slate", "colourHex": "#4A4743", "size": "XS", "available": true },
+        { "colour": "Slate", "colourHex": "#4A4743", "size": "S", "available": true },
+        { "colour": "Slate", "colourHex": "#4A4743", "size": "M", "available": true },
+        { "colour": "Slate", "colourHex": "#4A4743", "size": "L", "available": false },
+        { "colour": "Slate", "colourHex": "#4A4743", "size": "XL", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "XS", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "S", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "M", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "L", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "XL", "available": true }
+      ]
+    },
+    {
+      "slug": "afterglow-leather-derby",
+      "name": "Afterglow Leather Derby",
+      "isSample": true,
+      "category": "footwear",
+      "subCategory": "Derbies",
+      "isNew": true,
+      "price": null,
+      "description": null,
+      "material": null,
+      "fit": null,
+      "care": null,
+      "origin": null,
+      "lookId": "look-03",
+      "tag": "[NEW / TAG]",
+      "sizes": ["40", "41", "42", "43", "44"],
+      "colours": [
+        {
+          "name": "Ink",
+          "hex": "#141311",
+          "images": [
+            "/plates/temp-prod-derby.jpg",
+            "/plates/temp-look-03.jpg",
+            "/plates/temp-look-07.jpg"
+          ]
+        }
+      ],
+      "variants": [
+        { "colour": "Ink", "colourHex": "#141311", "size": "40", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "41", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "42", "available": true },
+        { "colour": "Ink", "colourHex": "#141311", "size": "43", "available": false },
+        { "colour": "Ink", "colourHex": "#141311", "size": "44", "available": true }
+      ]
+    },
+    {
+      "slug": "last-call-tote",
+      "name": "Last Call Tote",
+      "isSample": true,
+      "category": "accessories",
+      "subCategory": "Bags",
+      "isNew": true,
+      "price": null,
+      "description": null,
+      "material": null,
+      "fit": null,
+      "care": null,
+      "origin": null,
+      "lookId": "look-06",
+      "tag": "[NEW / TAG]",
+      "sizes": ["One size"],
+      "colours": [
+        {
+          "name": "Charcoal",
+          "hex": "#242321",
+          "images": [
+            "/plates/temp-prod-tote.jpg",
+            "/plates/temp-look-06.jpg",
+            "/plates/temp-look-02.jpg"
+          ]
+        },
+        {
+          "name": "Stone",
+          "hex": "#DCD6CC",
+          "images": [
+            "/plates/temp-prod-tote.jpg",
+            "/plates/temp-look-08.jpg"
+          ]
+        }
+      ],
+      "variants": [
+        { "colour": "Charcoal", "colourHex": "#242321", "size": "One size", "available": true },
+        { "colour": "Stone", "colourHex": "#DCD6CC", "size": "One size", "available": true }
+      ]
+    }
+  ],
+  "looks": [
+    {
+      "id": "look-01",
+      "number": "01",
+      "time": "22:30",
+      "title": "Look 01",
+      "location": "Elevated platform",
+      "image": "/plates/temp-look-01.jpg",
+      "productSlugs": ["late-shift-overshirt", "platform-cargo-trouser"],
+      "hotspots": [
+        { "id": "hs-01-a", "number": 1, "x": 46, "y": 38, "productSlug": "late-shift-overshirt" },
+        { "id": "hs-01-b", "number": 2, "x": 52, "y": 68, "productSlug": "platform-cargo-trouser" }
+      ]
+    },
+    {
+      "id": "look-02",
+      "number": "02",
+      "time": "23:15",
+      "title": "Look 02",
+      "location": "Concrete stairwell",
+      "image": "/plates/temp-look-02.jpg",
+      "productSlugs": ["night-bus-hoodie", "last-call-tote"],
+      "hotspots": [
+        { "id": "hs-02-a", "number": 1, "x": 48, "y": 36, "productSlug": "night-bus-hoodie" },
+        { "id": "hs-02-b", "number": 2, "x": 62, "y": 54, "productSlug": "last-call-tote" }
+      ]
+    },
+    {
+      "id": "look-03",
+      "number": "03",
+      "time": "00:30",
+      "title": "Look 03",
+      "location": "Cobblestone cut-through",
+      "image": "/plates/temp-look-03.jpg",
+      "productSlugs": ["late-shift-overshirt", "afterglow-leather-derby"],
+      "hotspots": [
+        { "id": "hs-03-a", "number": 1, "x": 49, "y": 40, "productSlug": "late-shift-overshirt" },
+        { "id": "hs-03-b", "number": 2, "x": 51, "y": 84, "productSlug": "afterglow-leather-derby" }
+      ]
+    },
+    {
+      "id": "look-04",
+      "number": "04",
+      "time": "01:15",
+      "title": "Look 04",
+      "location": "Pedestrian underpass",
+      "image": "/plates/temp-look-04.jpg",
+      "productSlugs": ["platform-cargo-trouser", "night-bus-hoodie"],
+      "hotspots": [
+        { "id": "hs-04-a", "number": 1, "x": 50, "y": 35, "productSlug": "night-bus-hoodie" },
+        { "id": "hs-04-b", "number": 2, "x": 50, "y": 66, "productSlug": "platform-cargo-trouser" }
+      ]
+    },
+    {
+      "id": "look-05",
+      "number": "05",
+      "time": "02:00",
+      "title": "Look 05",
+      "location": "Wet crossing",
+      "image": "/plates/temp-look-05.jpg",
+      "productSlugs": ["platform-cargo-trouser", "afterglow-leather-derby"],
+      "hotspots": [
+        { "id": "hs-05-a", "number": 1, "x": 50, "y": 62, "productSlug": "platform-cargo-trouser" },
+        { "id": "hs-05-b", "number": 2, "x": 52, "y": 86, "productSlug": "afterglow-leather-derby" }
+      ]
+    },
+    {
+      "id": "look-06",
+      "number": "06",
+      "time": "02:47",
+      "title": "Look 06",
+      "location": "Roof deck",
+      "image": "/plates/temp-look-06.jpg",
+      "productSlugs": ["night-bus-hoodie", "last-call-tote"],
+      "hotspots": [
+        { "id": "hs-06-a", "number": 1, "x": 45, "y": 36, "productSlug": "night-bus-hoodie" },
+        { "id": "hs-06-b", "number": 2, "x": 60, "y": 56, "productSlug": "last-call-tote" }
+      ]
+    },
+    {
+      "id": "look-07",
+      "number": "07",
+      "time": "03:30",
+      "title": "Look 07",
+      "location": "Closed frontage",
+      "image": "/plates/temp-look-07.jpg",
+      "productSlugs": ["late-shift-overshirt", "afterglow-leather-derby"],
+      "hotspots": [
+        { "id": "hs-07-a", "number": 1, "x": 48, "y": 38, "productSlug": "late-shift-overshirt" },
+        { "id": "hs-07-b", "number": 2, "x": 49, "y": 84, "productSlug": "afterglow-leather-derby" }
+      ]
+    },
+    {
+      "id": "look-08",
+      "number": "08",
+      "time": "05:30",
+      "title": "Look 08",
+      "location": "First blue hour",
+      "image": "/plates/temp-look-08.jpg",
+      "productSlugs": ["last-call-tote", "platform-cargo-trouser"],
+      "hotspots": [
+        { "id": "hs-08-a", "number": 1, "x": 56, "y": 54, "productSlug": "last-call-tote" },
+        { "id": "hs-08-b", "number": 2, "x": 46, "y": 66, "productSlug": "platform-cargo-trouser" }
+      ]
+    }
+  ]
+}

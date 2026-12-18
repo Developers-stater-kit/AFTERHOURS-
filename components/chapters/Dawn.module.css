@@ -1,0 +1,133 @@
+.section {
+  background-color: var(--bone);
+  color: var(--charcoal);
+  padding-block: var(--chapter-pad);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.photoCol {
+  grid-column: 1 / 7;
+}
+
+.photoWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: var(--stone);
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.storyCol {
+  grid-column: 7 / 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-24);
+}
+
+.heading {
+  font-family: var(--serif);
+  font-size: var(--d3);
+  line-height: 0.95;
+  font-weight: 400;
+}
+
+.heading em {
+  font-style: italic;
+}
+
+.storyBody {
+  color: var(--graphite);
+}
+
+.principles {
+  border-top: var(--hairline);
+}
+
+.principleRow {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: var(--s-12);
+  padding-block: var(--s-12);
+  border-bottom: var(--hairline);
+  align-items: baseline;
+}
+
+.founderFrame {
+  margin-top: var(--s-8);
+  border: var(--rule);
+  background-color: var(--highlight);
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-24);
+  text-align: center;
+  gap: var(--s-8);
+}
+
+.founderCorner {
+  color: var(--ash);
+}
+
+.newsletterCol {
+  grid-column: 10 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+  padding: var(--s-24);
+  border: var(--rule);
+}
+
+.nlTitle {
+  font-family: var(--serif);
+  font-size: var(--d4);
+  line-height: 1;
+}
+
+.nlSub {
+  color: var(--graphite);
+  font-size: 14px;
+}
+
+.nlForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+}
+
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .photoCol {
+    grid-column: 1 / 5;
+  }
+  .storyCol {
+    grid-column: 5 / 9;
+  }
+  .newsletterCol {
+    grid-column: 1 / 9;
+    margin-top: var(--s-24);
+  }
+}
+
+@media (max-width: 599px) {
+  .layout {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .photoCol,
+  .storyCol,
+  .newsletterCol {
+    grid-column: 1 / 5;
+  }
+}

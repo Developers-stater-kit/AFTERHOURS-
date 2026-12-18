@@ -1,0 +1,212 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.mediaBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: var(--stone);
+  overflow: hidden;
+}
+
+.imgLink {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.stillImg,
+.onBodyImg {
+  object-fit: cover;
+}
+
+.onBodyWrap {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--dur-base) var(--ease-reveal);
+  pointer-events: none;
+}
+
+.onBodyWrap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background-color: var(--red);
+}
+
+.card:hover .onBodyWrap,
+.card:focus-within .onBodyWrap {
+  clip-path: inset(0% 0 0 0);
+}
+
+.sizeTray {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  background-color: rgba(242, 239, 233, 0.96);
+  border-top: 1px solid var(--charcoal);
+  padding: var(--s-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8);
+  transform: translateY(100%);
+  transition: transform 250ms var(--ease-reveal) 80ms;
+}
+
+.card:hover .sizeTray,
+.card:focus-within .sizeTray,
+.sizeTrayOpen {
+  transform: translateY(0%);
+}
+
+.sizeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sizeChip {
+  min-width: 32px;
+  height: 32px;
+  padding-inline: 6px;
+  border: 1px solid var(--charcoal);
+  background-color: var(--bone);
+  color: var(--charcoal);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sizeChip:hover:not(:disabled) {
+  background-color: var(--charcoal);
+  color: var(--bone);
+}
+
+.sizeChip:disabled {
+  border: 1px dashed var(--border);
+  color: var(--ash);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.trayLabel {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.touchAdd {
+  display: none;
+  position: absolute;
+  right: var(--s-8);
+  bottom: var(--s-8);
+  z-index: 4;
+}
+
+.cardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.rowTop,
+.rowBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--sans);
+  font-size: var(--product-name);
+  font-weight: 600;
+  color: var(--charcoal);
+  min-width: 0;
+}
+
+.hoverDot {
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.card:hover .hoverDot,
+.card:focus-within .hoverDot {
+  opacity: 1;
+}
+
+.price {
+  font-family: var(--sans);
+  font-size: var(--price);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--charcoal);
+  white-space: nowrap;
+}
+
+.metaText {
+  color: var(--ash);
+}
+
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--charcoal);
+  padding: 0;
+}
+
+.swatchActive {
+  outline: 1px solid var(--charcoal);
+  outline-offset: 2px;
+}
+
+@media (hover: none), (max-width: 1023px) {
+  .onBodyWrap {
+    display: none;
+  }
+  .touchAdd {
+    display: inline-flex;
+  }
+  .hoverDot {
+    display: none;
+  }
+  .sizeTray {
+    display: none;
+  }
+  .sizeTrayOpen {
+    display: flex;
+    bottom: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onBodyWrap,
+  .sizeTray {
+    transition: none;
+  }
+}

@@ -1,0 +1,79 @@
+.band {
+  margin-block: var(--s-48);
+  border: var(--rule);
+  background-color: var(--charcoal);
+  color: var(--bone);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.mediaWrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--ink);
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  background-color: var(--bone);
+  color: var(--charcoal);
+  border: 1px solid var(--charcoal);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotspotActive {
+  background-color: var(--red);
+  border-color: var(--red);
+  color: #FFFFFF;
+}
+
+.infoCol {
+  padding: var(--s-32);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-24);
+}
+
+.popover {
+  border: 1px solid rgba(242, 239, 233, 0.25);
+  background-color: var(--ink);
+  padding: var(--s-16);
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--s-16);
+  align-items: center;
+}
+
+.popThumb {
+  position: relative;
+  width: 72px;
+  height: 90px;
+  background-color: var(--stone);
+}
+
+.popTitle {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .band {
+    grid-template-columns: 1fr;
+  }
+  .infoCol {
+    padding: var(--s-24);
+  }
+}
