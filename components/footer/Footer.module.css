@@ -6,16 +6,28 @@
   border-top: 1px solid rgba(242, 239, 233, 0.14);
 }
 
-.columns {
+.topGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(260px, 1.4fr);
   gap: var(--gutter);
   padding-bottom: var(--s-64);
   border-bottom: 1px solid rgba(242, 239, 233, 0.16);
+  align-items: start;
+}
+
+@media (max-width: 1023px) {
+  .topGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--s-48);
+  }
+  .newsletterBox {
+    grid-column: 1 / -1;
+    max-width: 480px;
+  }
 }
 
 @media (max-width: 599px) {
-  .columns {
+  .topGrid {
     grid-template-columns: 1fr;
     gap: var(--s-32);
     padding-bottom: var(--s-48);
@@ -44,6 +56,34 @@
 .link:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.newsletterBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+  padding: var(--s-24);
+  border: 1px solid rgba(242, 239, 233, 0.22);
+  background-color: var(--ink);
+}
+
+.nlTitle {
+  font-family: var(--serif);
+  font-size: var(--d4);
+  line-height: 1;
+  color: var(--bone);
+}
+
+.nlSub {
+  color: var(--smoke);
+  font-size: 14px;
+}
+
+.nlForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+  margin-top: var(--s-4);
 }
 
 .wordmarkWrap {

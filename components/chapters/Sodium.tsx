@@ -6,6 +6,7 @@ import { SITE_CONTENT } from '@/utils/data-content';
 import { loadGsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { Button } from '@/components/ui/Button';
+import { KineticText } from '@/components/ui/KineticText';
 import styles from './Sodium.module.css';
 
 export function Sodium() {
@@ -16,86 +17,89 @@ export function Sodium() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const clipRef = useRef<HTMLDivElement | null>(null);
   const scaleRef = useRef<HTMLDivElement | null>(null);
-  const headingRef = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || !sectionRef.current) return;
     let ctx: { revert: () => void } | null = null;
     let active = true;
+    let initialized = false;
 
-    loadGsap().then(({ gsap }) => {
-      if (!active || !sectionRef.current || !clipRef.current || !scaleRef.current) return;
-      const isMobile = window.innerWidth < 600;
+    const init = () => {
+      if (initialized || !active) return;
+      initialized = true;
 
-      ctx = gsap.context(() => {
-        gsap.fromTo(
-          clipRef.current,
-          { clipPath: 'inset(50% 0 50% 0)' },
-          {
-            clipPath: 'inset(0% 0 0% 0)',
-            duration: 1.1,
-            ease: 'power4.inOut',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 80%',
-              once: true,
-            },
-          }
-        );
+      loadGsap().then(({ gsap }) => {
+        if (!active || !sectionRef.current || !clipRef.current || !scaleRef.current) return;
+        const isMobile = window.innerWidth < 600;
 
-        if (headingRef.current) {
+        ctx = gsap.context(() => {
           gsap.fromTo(
-            headingRef.current,
-            { yPercent: 100 },
+            clipRef.current,
+            { clipPath: 'inset(50% 0 50% 0)' },
             {
-              yPercent: 0,
-              duration: 1.0,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top 80%',
-                once: true,
-              },
-            }
-          );
-        }
-
-        if (isMobile) {
-          gsap.fromTo(
-            scaleRef.current,
-            { scale: 1.06 },
-            {
-              scale: 1,
+              clipPath: 'inset(0% 0 0% 0)',
               duration: 1.1,
-              ease: 'power2.out',
+              ease: 'power4.inOut',
               scrollTrigger: {
                 trigger: sectionRef.current,
-                start: 'top 80%',
-                once: true,
+                start: 'top 85%',
+                end: 'bottom 15%',
+                toggleActions: 'play reset play reset',
               },
             }
           );
-        } else {
-          gsap.fromTo(
-            scaleRef.current,
-            { scale: 1.12 },
-            {
-              scale: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: true,
-              },
-            }
-          );
+
+          if (isMobile) {
+            gsap.fromTo(
+              scaleRef.current,
+              { scale: 1.06 },
+              {
+                scale: 1,
+                duration: 1.1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: sectionRef.current,
+                  start: 'top 85%',
+                  end: 'bottom 15%',
+                  toggleActions: 'play reset play reset',
+                },
+              }
+            );
+          } else {
+            gsap.fromTo(
+              scaleRef.current,
+              { scale: 1.12 },
+              {
+                scale: 1,
+                ease: 'none',
+                force3D: true,
+                scrollTrigger: {
+                  trigger: sectionRef.current,
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: true,
+                },
+              }
+            );
+          }
+        }, sectionRef);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          init();
+          observer.disconnect();
         }
-      }, sectionRef);
-    });
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(sectionRef.current);
 
     return () => {
       active = false;
+      observer.disconnect();
       ctx?.revert();
     };
   }, [reduced]);
@@ -140,9 +144,15 @@ export function Sodium() {
         </div>
 
         <div className={styles.headingMask}>
-          <h2 ref={headingRef} className={styles.heading}>
-            {chapter.headingLead} <em>{chapter.headingTurn}</em>
-          </h2>
+          <KineticText
+            as="h2"
+            className={styles.heading}
+            staggerMs={60}
+            segments={[
+              { text: chapter.headingLead ?? 'Until the lights' },
+              { text: chapter.headingTurn ?? 'come on.', italic: true, red: true, slit: true },
+            ]}
+          />
         </div>
 
         <div className={styles.actions}>

@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SITE_CONTENT } from '@/utils/data-content';
 import { Dot } from '@/components/ui/Dot';
+import { KineticText } from '@/components/ui/KineticText';
 import styles from './StillHour.module.css';
 
 export function StillHour() {
@@ -31,7 +32,12 @@ export function StillHour() {
             />
           </div>
 
-          <h2 className={styles.line}>{chapter.line}</h2>
+          <KineticText
+            as="h2"
+            className={styles.line}
+            staggerMs={65}
+            segments={[{ text: chapter.line ?? 'Nothing open. Everything worn.', italic: true }]}
+          />
 
           <nav aria-label="Quiet categories">
             <ul className={styles.links}>

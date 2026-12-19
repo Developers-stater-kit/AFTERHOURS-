@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
 import { useReducedMotion } from '@/lib/useReducedMotion';
-import { loadGsap } from '@/lib/gsap';
+import { loadGsapCore } from '@/lib/gsap';
 
 export function PageTransition() {
   const pathname = usePathname();
@@ -27,7 +27,7 @@ export function PageTransition() {
     }
 
     let active = true;
-    loadGsap().then(({ gsap }) => {
+    loadGsapCore().then((gsap) => {
       if (!active || !bandRef.current) {
         clearPageTransition();
         return;

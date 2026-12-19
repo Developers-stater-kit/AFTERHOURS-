@@ -1,0 +1,62 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 200ms ease;
+  will-change: transform;
+}
+
+.visible {
+  opacity: 1;
+}
+
+.ring {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  border: 1px solid var(--charcoal);
+  border-radius: 0;
+  transition: width 220ms var(--ease-reveal),
+    height 220ms var(--ease-reveal),
+    margin 220ms var(--ease-reveal),
+    border-color 180ms ease;
+}
+
+.dark .ring {
+  border-color: var(--bone);
+}
+
+.active .ring {
+  width: 42px;
+  height: 42px;
+  margin-left: -21px;
+  margin-top: -21px;
+  border-color: var(--red);
+}
+
+.dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background-color: var(--red);
+  transition: transform 180ms var(--ease-reveal);
+}
+
+.pressed .dot {
+  transform: scale(1.6);
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+}

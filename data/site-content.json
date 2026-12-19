@@ -51,8 +51,8 @@
     "items": [
       { "index": "01", "label": "New in", "category": "new-in", "href": "/shop/new-in", "preview": "/plates/temp-look-01.jpg" },
       { "index": "02", "label": "Clothing", "category": "clothing", "href": "/shop/clothing", "preview": "/plates/temp-look-02.jpg" },
-      { "index": "03", "label": "Outerwear", "category": "outerwear", "href": "/shop/outerwear", "preview": "/plates/temp-look-03.jpg" },
-      { "index": "04", "label": "Footwear", "category": "footwear", "href": "/shop/footwear", "preview": "/plates/temp-look-04.jpg" },
+      { "index": "03", "label": "Outerwear", "category": "outerwear", "href": "/shop/outerwear", "preview": "/plates/temp-hero-dusk.jpg" },
+      { "index": "04", "label": "Footwear", "category": "footwear", "href": "/shop/footwear", "preview": "/plates/temp-look-03.jpg" },
       { "index": "05", "label": "Accessories", "category": "accessories", "href": "/shop/accessories", "preview": "/plates/temp-look-06.jpg" },
       { "index": "06", "label": "Lookbook", "category": "lookbook", "href": "/#lookbook", "preview": "/plates/temp-look-05.jpg" },
       { "index": "07", "label": "Our story", "category": "story", "href": "/#dawn", "preview": "/plates/temp-dawn-0600.jpg" }
@@ -60,7 +60,7 @@
     "footerLinks": [
       { "label": "Account", "href": "/checkout" },
       { "label": "Help & returns", "href": "/#footer" },
-      { "label": "The Late List", "href": "/#dawn" }
+      { "label": "The Late List", "href": "/#late-list" }
     ]
   },
   "chapters": [

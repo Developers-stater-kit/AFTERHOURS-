@@ -112,6 +112,8 @@ export function NavBar() {
             className={styles.menuHandle}
             aria-expanded={menuOpen}
             aria-controls="shutter-menu"
+            onMouseEnter={() => void import('@/components/nav/ShutterMenu')}
+            onFocus={() => void import('@/components/nav/ShutterMenu')}
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? SITE_CONTENT.nav.closeButton : SITE_CONTENT.nav.menuButton}

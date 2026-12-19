@@ -22,26 +22,38 @@ export function StickyBar({
   onOpenSizeSheet,
   onAdd,
 }: StickyBarProps) {
-  const [visible, setVisible] = useState(false);
+  const [btnPassed, setBtnPassed] = useState(false);
+  const [footerShown, setFooterShown] = useState(false);
 
   useEffect(() => {
-    const check = () => {
-      const btnEl = mainButtonRef.current;
-      const footerEl = document.getElementById('footer');
-      if (!btnEl) return;
-      const btnRect = btnEl.getBoundingClientRect();
-      const footerRect = footerEl?.getBoundingClientRect();
-      const btnOffScreen = btnRect.bottom < 0;
-      const footerVisible = footerRect ? footerRect.top < window.innerHeight : false;
-      setVisible(btnOffScreen && !footerVisible);
-    };
+    const btnEl = mainButtonRef.current;
+    const footerEl = document.getElementById('footer');
+    if (!btnEl) return;
 
-    check();
-    window.addEventListener('scroll', check, { passive: true });
-    return () => window.removeEventListener('scroll', check);
+    const btnObserver = new IntersectionObserver(
+      ([entry]) => {
+        setBtnPassed(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      },
+      { threshold: 0 }
+    );
+    btnObserver.observe(btnEl);
+
+    let footerObserver: IntersectionObserver | null = null;
+    if (footerEl) {
+      footerObserver = new IntersectionObserver(
+        ([entry]) => setFooterShown(entry.isIntersecting),
+        { threshold: 0 }
+      );
+      footerObserver.observe(footerEl);
+    }
+
+    return () => {
+      btnObserver.disconnect();
+      footerObserver?.disconnect();
+    };
   }, [mainButtonRef]);
 
-  if (!visible) return null;
+  if (!btnPassed || footerShown) return null;
 
   return (
     <div className={styles.stickyBar} role="region" aria-label="Quick purchase bar">

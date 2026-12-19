@@ -11,9 +11,10 @@ import {
 } from '@/utils/data-content';
 import { formatPrice, formatProductDisplayName } from '@/lib/format';
 import { useStore } from '@/context/StoreContext';
-import { loadGsap } from '@/lib/gsap';
+import { loadGsapCore } from '@/lib/gsap';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { Dot } from '@/components/ui/Dot';
+import { TiltCard3D } from '@/components/ui/TiltCard3D';
 import styles from './ShutterMenu.module.css';
 
 export function ShutterMenu() {
@@ -56,7 +57,7 @@ export function ShutterMenu() {
         return;
       }
 
-      loadGsap().then(({ gsap }) => {
+      loadGsapCore().then((gsap) => {
         if (!active || !shutterRef.current) return;
         const isMobile = window.innerWidth < 600;
         const durScale = isMobile ? 0.67 : 1;
@@ -72,7 +73,7 @@ export function ShutterMenu() {
             {
               clipPath: 'inset(0 0 0% 0)',
               y: 0,
-              duration: 0.38 * durScale,
+              duration: 0.32 * durScale,
               ease: 'power4.inOut',
             }
           );
@@ -81,8 +82,8 @@ export function ShutterMenu() {
             tl.fromTo(
               wordmarkRef.current,
               { letterSpacing: '0.04em' },
-              { letterSpacing: '0.3em', duration: 0.4 * durScale, ease: 'power3.out' },
-              0.38 * durScale
+              { letterSpacing: '0.28em', duration: 0.34 * durScale, ease: 'power3.out' },
+              0.24 * durScale
             );
           }
 
@@ -93,19 +94,19 @@ export function ShutterMenu() {
             {
               yPercent: 0,
               opacity: 1,
-              duration: 0.4 * durScale,
-              stagger: 0.04,
+              duration: 0.34 * durScale,
+              stagger: 0.03,
               ease: 'power3.out',
             },
-            0.38 * durScale
+            0.22 * durScale
           );
 
           if (previewRef.current) {
             tl.fromTo(
               previewRef.current,
               { clipPath: 'inset(100% 0 0 0)' },
-              { clipPath: 'inset(0% 0 0 0)', duration: 0.32 * durScale, ease: 'power3.out' },
-              0.55 * durScale
+              { clipPath: 'inset(0% 0 0 0)', duration: 0.3 * durScale, ease: 'power3.out' },
+              0.32 * durScale
             );
           }
         }, shutterRef);
@@ -115,14 +116,14 @@ export function ShutterMenu() {
         setMounted(false);
         return;
       }
-      loadGsap().then(({ gsap }) => {
+      loadGsapCore().then((gsap) => {
         if (!active || !shutterRef.current) {
           setMounted(false);
           return;
         }
         gsap.to(shutterRef.current, {
           clipPath: 'inset(0 0 100% 0)',
-          duration: 0.5,
+          duration: 0.34,
           ease: 'power3.inOut',
           onComplete: () => setMounted(false),
         });
@@ -238,14 +239,17 @@ export function ShutterMenu() {
               className={styles.previewFrame}
               onClick={() => setMenuOpen(false)}
             >
-              <Image
-                key={activeItem.preview}
-                src={activeItem.preview}
-                alt={activeItem.label}
-                fill
-                sizes="420px"
-                className={styles.previewImg}
-              />
+              <TiltCard3D className={styles.previewTilt} maxTilt={7} hoverScale={1.06}>
+                <Image
+                  src={activeItem.preview}
+                  alt={activeItem.label}
+                  fill
+                  sizes="360px"
+                  className={`${styles.previewImg} ${
+                    activeItem.category === 'footwear' ? styles.previewImgFootwear : ''
+                  }`}
+                />
+              </TiltCard3D>
             </Link>
 
             {featuredProduct && (

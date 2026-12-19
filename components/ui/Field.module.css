@@ -45,3 +45,35 @@
   color: var(--charcoal);
   font-weight: 600;
 }
+
+/* Dark surface variant (e.g. Footer) */
+.onDark .label {
+  color: var(--smoke);
+}
+
+.onDark .input {
+  border-bottom-color: rgba(242, 239, 233, 0.55);
+  color: var(--bone);
+}
+
+.onDark .input::placeholder {
+  color: var(--smoke);
+}
+
+.onDark .input:focus {
+  border-bottom-color: var(--bone);
+}
+
+.onDark .inputError {
+  border-bottom-color: var(--red);
+}
+
+.onDark .errorMsg {
+  color: var(--bone);
+  border-left: 2px solid var(--red);
+  padding-left: var(--s-8);
+}
+
+.onDark .successMsg {
+  color: var(--bone);
+}

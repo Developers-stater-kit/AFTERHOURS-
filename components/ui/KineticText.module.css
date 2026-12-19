@@ -1,0 +1,43 @@
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  padding-right: 0.08em;
+  margin-right: -0.08em;
+}
+
+.word {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  will-change: transform;
+}
+
+.visible .word {
+  transform: translate3d(0, 0%, 0);
+  transition: transform 850ms var(--ease-reveal);
+}
+
+.slitItalic {
+  display: inline-block;
+  font-style: italic;
+  clip-path: inset(0 100% 0 0);
+  transform: translate3d(-14px, 0, 0);
+  will-change: transform, clip-path;
+}
+
+.visible .slitItalic {
+  clip-path: inset(0 0% 0 0);
+  transform: translate3d(0, 0, 0);
+  transition: clip-path 900ms var(--ease-shutter), transform 900ms var(--ease-reveal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .slitItalic {
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

@@ -11,22 +11,21 @@ export function ChapterObserver() {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]'));
     if (sections.length === 0) return;
 
-    const updateActive = () => {
-      const mid = window.innerHeight * 0.5;
-      for (const sec of sections) {
-        const rect = sec.getBoundingClientRect();
-        if (rect.top <= mid && rect.bottom >= mid) {
-          const id = sec.dataset.chapter;
-          const match = TIME_MAP.chapters.find((c) => c.id === id);
-          if (match) setActiveChapter(match);
-          break;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = (entry.target as HTMLElement).dataset.chapter;
+            const match = TIME_MAP.chapters.find((c) => c.id === id);
+            if (match) setActiveChapter(match);
+          }
         }
-      }
-    };
+      },
+      { rootMargin: '-49% 0px -49% 0px', threshold: 0 }
+    );
 
-    updateActive();
-    window.addEventListener('scroll', updateActive, { passive: true });
-    return () => window.removeEventListener('scroll', updateActive);
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
   }, [setActiveChapter]);
 
   return null;

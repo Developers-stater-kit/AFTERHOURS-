@@ -26,88 +26,112 @@ export function Lookbook() {
     if (reduced) return;
     const isTouch =
       window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024;
-    if (isTouch) return;
+    if (isTouch || !sectionRef.current) return;
 
     let ctx: { revert: () => void } | null = null;
     let active = true;
+    let initialized = false;
 
-    loadGsap().then(({ gsap }) => {
-      if (
-        !active ||
-        !pinWrapRef.current ||
-        !pinRef.current ||
-        !trackRef.current ||
-        !viewportRef.current
-      ) {
-        return;
-      }
+    const initScroll = () => {
+      if (initialized || !active) return;
+      initialized = true;
 
-      ctx = gsap.context(() => {
-        const track = trackRef.current!;
-        const viewport = viewportRef.current!;
-        const maxX = Math.max(0, track.scrollWidth - viewport.clientWidth);
-        const scrollDistance = window.innerHeight * 3.5;
+      loadGsap().then(({ gsap }) => {
+        if (
+          !active ||
+          !pinWrapRef.current ||
+          !pinRef.current ||
+          !trackRef.current ||
+          !viewportRef.current
+        ) {
+          return;
+        }
 
-        gsap.to(track, {
-          x: -maxX,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pinWrapRef.current,
-            start: 'top top',
-            end: `+=${scrollDistance}`,
-            pin: pinRef.current,
-            pinSpacing: true,
-            anticipatePin: 1,
-            scrub: true,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const p = self.progress;
-              if (progressRef.current) {
-                progressRef.current.style.transform = `scaleX(${Math.max(0.125, p)})`;
-              }
-              const lookIndex = Math.min(LOOKS.length - 1, Math.floor(p * LOOKS.length));
-              const look = LOOKS[lookIndex];
-              if (counterRef.current) {
-                counterRef.current.textContent = `${look.number}/${String(LOOKS.length).padStart(2, '0')}`;
-              }
-              if (ctaRef.current) {
-                const slug = look.productSlugs[0];
-                ctaRef.current.setAttribute('href', slug ? `/product/${slug}` : '/shop/all');
-                ctaRef.current.textContent = `${chapter.ctaPrefix} ${look.number} →`;
-              }
+        ctx = gsap.context(() => {
+          const track = trackRef.current!;
+          const viewport = viewportRef.current!;
+          const maxX = Math.max(0, track.scrollWidth - viewport.clientWidth);
+          const scrollDistance = window.innerHeight * 3.5;
+          let lastLookIdx = -1;
+
+          gsap.to(track, {
+            x: -maxX,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: pinWrapRef.current,
+              start: 'top top',
+              end: `+=${scrollDistance}`,
+              pin: pinRef.current,
+              pinSpacing: true,
+              anticipatePin: 1,
+              scrub: true,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const p = self.progress;
+                if (progressRef.current) {
+                  progressRef.current.style.transform = `scaleX(${Math.max(0.125, p)})`;
+                }
+                const lookIndex = Math.min(LOOKS.length - 1, Math.floor(p * LOOKS.length));
+                if (lookIndex === lastLookIdx) return;
+                lastLookIdx = lookIndex;
+                const look = LOOKS[lookIndex];
+                if (counterRef.current) {
+                  counterRef.current.textContent = `${look.number}/${String(LOOKS.length).padStart(2, '0')}`;
+                }
+                if (ctaRef.current) {
+                  const slug = look.productSlugs[0];
+                  ctaRef.current.setAttribute('href', slug ? `/product/${slug}` : '/shop/all');
+                  ctaRef.current.textContent = `${chapter.ctaPrefix} ${look.number} →`;
+                }
+              },
             },
-          },
-        });
+          });
 
-        const timeEls = track.querySelectorAll('[data-parallax="time"]');
-        const capEls = track.querySelectorAll('[data-parallax="caption"]');
+          const timeEls = track.querySelectorAll('[data-parallax="time"]');
+          const capEls = track.querySelectorAll('[data-parallax="caption"]');
 
-        gsap.to(timeEls, {
-          x: 48,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pinWrapRef.current,
-            start: 'top top',
-            end: `+=${scrollDistance}`,
-            scrub: true,
-          },
-        });
+          gsap.to(timeEls, {
+            x: 48,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: pinWrapRef.current,
+              start: 'top top',
+              end: `+=${scrollDistance}`,
+              scrub: true,
+            },
+          });
 
-        gsap.to(capEls, {
-          x: -44,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: pinWrapRef.current,
-            start: 'top top',
-            end: `+=${scrollDistance}`,
-            scrub: true,
-          },
-        });
-      }, pinWrapRef);
-    });
+          gsap.to(capEls, {
+            x: -44,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: pinWrapRef.current,
+              start: 'top top',
+              end: `+=${scrollDistance}`,
+              scrub: true,
+            },
+          });
+        }, pinWrapRef);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          initScroll();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '700px 0px' }
+    );
+    observer.observe(sectionRef.current);
 
     return () => {
       active = false;
+      observer.disconnect();
       ctx?.revert();
     };
   }, [reduced, chapter.ctaPrefix]);

@@ -7,14 +7,22 @@ type FieldProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'id'> & {
   label: string;
   error?: string | null;
   success?: string | null;
+  onDark?: boolean;
 };
 
-export function Field({ label, error, success, className = '', ...rest }: FieldProps) {
+export function Field({
+  label,
+  error,
+  success,
+  onDark = false,
+  className = '',
+  ...rest
+}: FieldProps) {
   const id = useId();
   const msgId = `${id}-msg`;
 
   return (
-    <div className={`${styles.field} ${className}`}>
+    <div className={`${styles.field} ${onDark ? styles.onDark : ''} ${className}`}>
       <label htmlFor={id} className={styles.label}>
         {label}
       </label>

@@ -30,31 +30,48 @@ export function SplitWord({
   const [box, setBox] = useState({ left: 0, top: 0, width: 0, height: 0, stageW: 0, stageH: 0 });
 
   useEffect(() => {
-    const update = () => {
+    let rafId = 0;
+    const measure = () => {
       const anchor = localStageAnchor.current ?? stageRef.current;
       const photo = photoRef.current;
       if (!anchor || !photo) return;
       const aRect = anchor.getBoundingClientRect();
       const pRect = photo.getBoundingClientRect();
-      setBox({
-        left: pRect.left - aRect.left,
-        top: pRect.top - aRect.top,
-        width: pRect.width,
-        height: pRect.height,
-        stageW: aRect.width,
-        stageH: aRect.height,
-      });
+      const next = {
+        left: Math.round(pRect.left - aRect.left),
+        top: Math.round(pRect.top - aRect.top),
+        width: Math.round(pRect.width),
+        height: Math.round(pRect.height),
+        stageW: Math.round(aRect.width),
+        stageH: Math.round(aRect.height),
+      };
+      setBox((prev) =>
+        prev.left === next.left &&
+        prev.top === next.top &&
+        prev.width === next.width &&
+        prev.height === next.height &&
+        prev.stageW === next.stageW &&
+        prev.stageH === next.stageH
+          ? prev
+          : next
+      );
     };
 
-    update();
-    const ro = new ResizeObserver(update);
+    const schedule = () => {
+      window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(measure);
+    };
+
+    measure();
+    const ro = new ResizeObserver(schedule);
     if (localStageAnchor.current) ro.observe(localStageAnchor.current);
     if (stageRef.current) ro.observe(stageRef.current);
     if (photoRef.current) ro.observe(photoRef.current);
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', schedule, { passive: true });
     return () => {
+      window.cancelAnimationFrame(rafId);
       ro.disconnect();
-      window.removeEventListener('resize', update);
+      window.removeEventListener('resize', schedule);
     };
   }, [photoRef, stageRef]);
 

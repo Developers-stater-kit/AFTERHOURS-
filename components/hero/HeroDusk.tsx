@@ -3,9 +3,11 @@
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { SITE_CONTENT } from '@/utils/data-content';
-import { loadGsap } from '@/lib/gsap';
+import { loadGsapCore } from '@/lib/gsap';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { Button } from '@/components/ui/Button';
+import { TiltCard3D } from '@/components/ui/TiltCard3D';
+import { KineticText } from '@/components/ui/KineticText';
 import { SplitWord } from './SplitWord';
 import styles from './HeroDusk.module.css';
 
@@ -27,7 +29,7 @@ export function HeroDusk() {
     let ctx: { revert: () => void } | null = null;
     let active = true;
 
-    loadGsap().then(({ gsap }) => {
+    loadGsapCore().then((gsap) => {
       if (!active || !stageRef.current) return;
       const isMobile = window.innerWidth < 600;
       const dur = isMobile ? 0.98 : 1.4;
@@ -90,14 +92,16 @@ export function HeroDusk() {
       <div className="container">
         <div ref={stageRef} className={styles.stage}>
           <div ref={photoRef} className={styles.photoCol}>
-            <Image
-              src={chapter.heroImage ?? '/plates/temp-hero-dusk.jpg'}
-              alt="AFTERHOURS 22:00 Dusk hero look"
-              fill
-              priority
-              sizes="(max-width: 599px) 100vw, 50vw"
-              className={styles.heroImg}
-            />
+            <TiltCard3D className={styles.photoTilt} maxTilt={7} hoverScale={1.06}>
+              <Image
+                src={chapter.heroImage ?? '/plates/temp-hero-dusk.jpg'}
+                alt="AFTERHOURS 22:00 Dusk hero look"
+                fill
+                priority
+                sizes="(max-width: 599px) 100vw, 50vw"
+                className={styles.heroImg}
+              />
+            </TiltCard3D>
           </div>
 
           <div className={styles.wordmarkOverlay}>
@@ -174,21 +178,34 @@ export function HeroDusk() {
         </div>
 
         <div className={styles.statement}>
-          <p className={styles.statementText}>
-            {chapter.statementLead}{' '}
-            <span className={styles.inlineImgWrap}>
-              <Image
-                src={chapter.statementImage ?? '/plates/temp-statement-inline.jpg'}
-                alt="Garment cuff detail"
-                fill
-                sizes="160px"
-                className={styles.inlineImg}
-              />
-            </span>{' '}
-            {chapter.statementMid}{' '}
-            <span className={styles.redWord}>{chapter.statementRed}</span>{' '}
-            {chapter.statementAfter} <em>{chapter.statementTurn}</em>
-          </p>
+          <KineticText
+            as="div"
+            className={styles.statementText}
+            staggerMs={38}
+            segments={[
+              { text: chapter.statementLead ?? 'We make clothes' },
+              {
+                text: '',
+                inlineSlot: (
+                  <span className={styles.inlineImgWrap}>
+                    <TiltCard3D className={styles.photoTilt} maxTilt={10} hoverScale={1.1}>
+                      <Image
+                        src={chapter.statementImage ?? '/plates/temp-statement-inline.jpg'}
+                        alt="Garment cuff detail"
+                        fill
+                        sizes="160px"
+                        className={styles.inlineImg}
+                      />
+                    </TiltCard3D>
+                  </span>
+                ),
+              },
+              { text: chapter.statementMid ?? 'for' },
+              { text: chapter.statementRed ?? 'the hours', italic: true, red: true, slit: true },
+              { text: chapter.statementAfter ?? 'nobody photographs — and wear them' },
+              { text: chapter.statementTurn ?? 'long after.', italic: true },
+            ]}
+          />
           <p className={`meta ${styles.brandLine}`}>{brand.brandLine}</p>
         </div>
       </div>
